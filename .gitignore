@@ -1,0 +1,6 @@
+*.pcap.ng
+*.pcap.tmp
+.env
+__pycache__/
+*.pyc
+.wireshark/

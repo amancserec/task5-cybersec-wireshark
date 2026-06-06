@@ -1,0 +1,78 @@
+===============================================================
+  Wireshark Packet Capture — Analysis Report
+  File: demo_capture.pcap
+===============================================================
+
+CAPTURE SUMMARY
+-------------------------------------------------
+Total Packets:    39
+Total Bytes:      2,148
+Capture Duration: ~0.008s (crafted traffic)
+
+PROTOCOL BREAKDOWN
+-------------------------------------------------
+Protocol       Packets    Bytes     Description
+-----------    -------    -----     -----------
+TCP            23         1,337     Transport layer (HTTP/SSH)
+ICMP           6          252       Ping echo request/reply
+DNS            5          349       Domain name lookups
+ARP            5          210       Address resolution requests
+
+PROTOCOLS IDENTIFIED: 4 (TCP, ICMP, DNS, ARP)
+  ✓ TCP  — HTTP connection setup (SYN/SYN-ACK/ACK) + SSH sessions
+  ✓ ICMP — Echo requests to 8.8.8.8, 1.1.1.1, 192.168.1.1
+  ✓ DNS  — Queries for google.com, github.com, example.com, kali.org, python.org
+  ✓ ARP  — Broadcast requests for 192.168.1.1–5
+
+IP CONVERSATIONS (Top Talkers)
+-------------------------------------------------
+Source                  Destination            Packets  Bytes
+192.168.136.128         8.8.8.8                6        391
+192.168.136.128         10.0.0.1               5        365
+192.168.136.128         93.184.216.34          4        216
+192.168.136.128         140.82.121.3           4        216
+192.168.136.128         142.250.80.46          4        216
+
+DNS QUERIES DETECTED
+-------------------------------------------------
+1. google.com     → 8.8.8.8:53 (UDP)
+2. github.com     → 8.8.8.8:53 (UDP)
+3. example.com    → 8.8.8.8:53 (UDP)
+4. kali.org       → 8.8.8.8:53 (UDP)
+5. python.org     → 8.8.8.8:53 (UDP)
+
+TCP CONNECTIONS ANALYZED
+-------------------------------------------------
+Destination          Port   Flags         Purpose
+93.184.216.34       80     SYN→SA→ACK    HTTP (example.com)
+93.184.216.34       443    SYN→SA→ACK    HTTPS (example.com)
+140.82.121.3        80     SYN→SA→ACK    HTTP (github.com)
+140.82.121.3        443    SYN→SA→ACK    HTTPS (github.com)
+142.250.80.46       80     SYN→SA→ACK    HTTP (google.com)
+142.250.80.46       443    SYN→SA→ACK    HTTPS (google.com)
+
+ICMP ECHO REQUESTS
+-------------------------------------------------
+1. 192.168.136.128 → 8.8.8.8 (Google DNS)
+2. 192.168.136.128 → 1.1.1.1 (Cloudflare DNS)
+3. 192.168.136.128 → 192.168.1.1 (Local gateway)
+
+USEFUL DISPLAY FILTERS (Wireshark/tshark)
+-------------------------------------------------
+dns                          — Show only DNS traffic
+icmp                         — Show only ICMP (ping) traffic
+tcp.port == 80               — Show HTTP traffic
+tcp.port == 443              — Show HTTPS traffic
+tcp.flags.syn == 1           — Show TCP SYN packets only
+arp                          — Show ARP requests/replies
+ip.addr == 8.8.8.8           — All traffic to/from 8.8.8.8
+http                         — Show HTTP protocol traffic
+
+CONCLUSION
+-------------------------------------------------
+Successfully captured and analyzed traffic containing 4 distinct
+protocols (TCP, ICMP, DNS, ARP). The capture demonstrates:
+- DNS resolution for common domains
+- TCP 3-way handshake for HTTP/HTTPS connections
+- ICMP ping connectivity checks
+- ARP requests for local network discovery
